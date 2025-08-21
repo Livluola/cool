@@ -1,0 +1,72 @@
+wait("0.2")
+-- LocalScript in StarterGui
+
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Main ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "TradeUI"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+-- Toggle Button (Always visible)
+local toggleButton = Instance.new("TextButton")
+toggleButton.Name = "ToggleButton"
+toggleButton.Size = UDim2.new(0, 150, 0, 40)
+toggleButton.Position = UDim2.new(0, 20, 0, 20)
+toggleButton.BackgroundColor3 = Color3.fromRGB(200, 200, 255)
+toggleButton.Text = "Toggle Trade UI"
+toggleButton.Parent = screenGui
+
+-- Trade Panel (Initially visible)
+local tradeFrame = Instance.new("Frame")
+tradeFrame.Name = "TradeFrame"
+tradeFrame.Size = UDim2.new(0, 200, 0, 150)
+tradeFrame.Position = UDim2.new(0, 20, 0, 70)
+tradeFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+tradeFrame.Visible = true
+tradeFrame.Parent = screenGui
+
+-- Freeze Trade Button
+local freezeButton = Instance.new("TextButton")
+freezeButton.Name = "FreezeTradeButton"
+freezeButton.Size = UDim2.new(0, 160, 0, 40)
+freezeButton.Position = UDim2.new(0, 20, 0, 20)
+freezeButton.BackgroundColor3 = Color3.fromRGB(255, 100, 100)
+freezeButton.TextColor3 = Color3.new(1,1,1)
+freezeButton.Text = "Freeze Trade"
+freezeButton.Parent = tradeFrame
+
+-- Auto Accept Button
+local autoAcceptButton = Instance.new("TextButton")
+autoAcceptButton.Name = "AutoAcceptButton"
+autoAcceptButton.Size = UDim2.new(0, 160, 0, 40)
+autoAcceptButton.Position = UDim2.new(0, 20, 0, 80)
+autoAcceptButton.BackgroundColor3 = Color3.fromRGB(100, 255, 100)
+autoAcceptButton.TextColor3 = Color3.new(0,0,0)
+autoAcceptButton.Text = "Auto Accept"
+autoAcceptButton.Parent = tradeFrame
+
+-- Logic
+local freezeEnabled = false
+local autoAcceptEnabled = false
+
+freezeButton.MouseButton1Click:Connect(function()
+	freezeEnabled = not freezeEnabled
+	freezeButton.Text = freezeEnabled and "Unfreeze Trade" or "Freeze Trade"
+	print("Freeze Trade toggled:", freezeEnabled)
+	-- Add your freeze trade logic here
+end)
+
+autoAcceptButton.MouseButton1Click:Connect(function()
+	autoAcceptEnabled = not autoAcceptEnabled
+	autoAcceptButton.Text = autoAcceptEnabled and "Stop Auto Accept" or "Auto Accept"
+	print("Auto Accept toggled:", autoAcceptEnabled)
+	-- Add your auto accept logic here
+end)
+
+-- Toggle Trade UI Panel Visibility
+toggleButton.MouseButton1Click:Connect(function()
+	tradeFrame.Visible = not tradeFrame.Visible
+end)
